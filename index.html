@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>スペシャルな神戸旅行</title>
+<style>
+:root{
+  --bg:#f6f8fc;
+  --paper:#ffffff;
+  --ink:#172033;
+  --muted:#667085;
+  --line:#e6eaf0;
+  --blue:#1d4ed8;
+  --green:#0f766e;
+  --amber:#b45309;
+  --rose:#be185d;
+  --sky:#eef5ff;
+  --shadow:0 18px 48px rgba(15,23,42,.08);
+  --radius:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic","Meiryo",sans-serif;
+  line-height:1.74;
+  background:
+    radial-gradient(circle at top left, rgba(29,78,216,.08), transparent 28%),
+    radial-gradient(circle at top right, rgba(15,118,110,.07), transparent 25%),
+    var(--bg);
+}
+a{color:var(--blue);text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{width:min(1160px, calc(100% - 28px));margin:0 auto}
+.hero{padding:42px 0 22px}
+.hero-box{
+  background:linear-gradient(135deg, rgba(29,78,216,.96), rgba(15,118,110,.92));
+  color:#fff;
+  border-radius:30px;
+  padding:32px;
+  box-shadow:var(--shadow);
+}
+.hero h1{
+  margin:0 0 8px;
+  font-size:clamp(30px,5vw,56px);
+  line-height:1.06;
+}
+.hero p{margin:0;opacity:.96}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.badge{
+  padding:8px 12px;
+  border-radius:999px;
+  font-size:13px;
+  background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.18);
+}
+.nav{
+  position:sticky;top:0;z-index:30;
+  backdrop-filter:blur(12px);
+  background:rgba(246,248,252,.78);
+  border-bottom:1px solid rgba(230,234,240,.95);
+}
+.nav-inner{display:flex;gap:10px;overflow:auto;padding:12px 0}
+.nav a{
+  white-space:nowrap;
+  background:#fff;
+  color:var(--ink);
+  border:1px solid var(--line);
+  padding:10px 14px;
+  border-radius:999px;
+  font-size:14px;
+}
+section{padding:28px 0}
+h2{margin:0 0 14px;font-size:28px}
+h3{margin:0 0 8px;font-size:22px}
+h4{margin:0 0 6px;font-size:18px}
+.eyebrow{
+  font-size:12px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--green);
+  font-weight:800;
+}
+.grid{display:grid;gap:18px}
+.overview{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+}
+.card-body{padding:20px}
+.key{font-weight:800;margin-bottom:6px}
+.muted{color:var(--muted)}
+.note{
+  padding:16px 18px;
+  border-radius:18px;
+  background:#fff9eb;
+  border:1px solid #fde7a8;
+  color:#7c4a03;
+}
+.weather-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.weather-box{
+  background:linear-gradient(180deg,#eff6ff,#ffffff);
+}
+.timeline{display:grid;gap:16px}
+.stop{
+  display:grid;
+  grid-template-columns:170px 1fr;
+  gap:18px;
+  align-items:start;
+}
+.timebox{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:16px;
+  text-align:center;
+  box-shadow:var(--shadow);
+  position:sticky; top:78px;
+}
+.time{font-size:30px;font-weight:800;line-height:1}
+.stay{margin-top:8px;font-size:13px;color:var(--muted)}
+.spot{
+  display:grid;
+  grid-template-columns:minmax(300px,1.05fr) 1fr;
+}
+.photo{
+  min-height:280px;
+  background:#d9dde4;
+}
+.photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.content{padding:22px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 12px}
+.pill,.tag{
+  display:inline-flex;align-items:center;
+  padding:7px 11px;border-radius:999px;font-size:12px
+}
+.pill{background:#f3f4f6;color:#334155}
+.tag{background:#eef5ff;color:#1d4ed8;font-weight:700}
+.tag.walk{background:#ecfeff;color:#155e75}
+.tag.food{background:#fff7ed;color:#9a3412}
+.tag.hotel{background:#fdf2f8;color:#9d174d}
+.route-bar{
+  margin-left:188px;
+  background:#f8fbff;
+  border:1px dashed #cddcf7;
+  border-radius:18px;
+  padding:14px 16px;
+}
+.route-flex{
+  display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap
+}
+.route-main{font-weight:800}
+.route-sub{font-size:14px;color:var(--muted)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  border-radius:999px;border:1px solid var(--line);
+  background:#fff;padding:11px 14px;font-size:14px;font-weight:700;
+}
+.btn.primary{background:var(--blue);color:#fff;border-color:transparent}
+.btn.secondary{background:#eff6ff;color:#1d4ed8;border-color:#c8d8ff}
+.mini{
+  font-size:13px;color:var(--muted)
+}
+.map-frame{
+  width:100%;height:420px;border:0;border-radius:18px
+}
+.links-grid{display:grid;gap:10px;margin-top:16px}
+.link-row{
+  padding:12px 14px;border-radius:14px;background:#f8fafc;border:1px solid var(--line);
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center
+}
+.option-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.option-card .photos{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  padding:14px 14px 0;
+}
+.option-card .photos.one{grid-template-columns:1fr}
+.option-card .photos img{
+  width:100%;
+  aspect-ratio:16/10;
+  object-fit:cover;
+  border-radius:16px;
+}
+.option-card .body{padding:18px 20px 20px}
+.option-list{display:grid;gap:9px;margin-top:12px}
+.option-item{
+  padding:11px 13px;border-radius:14px;background:#f8fafc;border:1px solid var(--line);font-size:14px
+}
+.highlight{
+  border-left:4px solid var(--rose);
+  padding-left:12px;
+  margin-top:12px;
+}
+footer{padding:34px 0 54px;color:var(--muted);font-size:13px}
+@media (max-width: 920px){
+  .stop{grid-template-columns:1fr}
+  .timebox{position:static}
+  .spot{grid-template-columns:1fr}
+  .route-bar{margin-left:0}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-box">
+      <div class="eyebrow">Kobe Trip Guide</div>
+      <h1>スペシャルな神戸旅行</h1>
+      <p>2026/3/10（火）– 2026/3/11（水） | 写真入りHTMLしおり</p>
+      <div class="badges">
+        <div class="badge">新神戸までの移動入り</div>
+        <div class="badge">初日 18:30 味兵衛 到着基準</div>
+        <div class="badge">各スポット間の移動を簡潔に配置</div>
+        <div class="badge">2日目は気分で選べる4プラン</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a href="#overview">全体像</a>
+    <a href="#weather">天気と服装</a>
+    <a href="#day1">1日目</a>
+    <a href="#maps">Googleマップ</a>
+    <a href="#day2">2日目 4プラン</a>
+    <a href="#gift">お返しミッション</a>
+  </div>
+</nav>
+
+<section id="overview">
+  <div class="wrap">
+    <div class="eyebrow">Overview</div>
+    <h2>今回の完成版ルート</h2>
+    <div class="grid overview">
+      <div class="card"><div class="card-body"><div class="key">1日目の順番</div><div>新神戸 → 南京町 → アトア → フェリシモ チョコレート ミュージアム → ハーブ園 → ホテル → 味兵衛</div></div></div>
+      <div class="card"><div class="card-body"><div class="key">新神戸まで</div><div>09:02 多治見 → 09:39 名古屋 → 10:03 ひかり503 → 11:11 新神戸</div></div></div>
+      <div class="card"><div class="card-body"><div class="key">初日の組み方</div><div>港側を先に回ってから山側へ戻し、18:30の夕食に間に合うように時刻を締めています。</div></div></div>
+      <div class="card"><div class="card-body"><div class="key">2日目の考え方</div><div>どのプランでも最後は三宮へ戻しやすくして、お返し探しと帰路に接続しやすくしています。</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="weather">
+  <div class="wrap">
+    <div class="eyebrow">Weather</div>
+    <h2>天気と服装の目安</h2>
+    <div class="grid weather-grid">
+      <div class="card weather-box"><div class="card-body"><div class="key">3/10（火）</div><div>所により晴れ。<br>最高 11℃ / 最低 1℃</div></div></div>
+      <div class="card weather-box"><div class="card-body"><div class="key">3/11（水）</div><div>くもりのち晴れ。<br>最高 12℃ / 最低 4℃</div></div></div>
+      <div class="card weather-box"><div class="card-body"><div class="key">服装</div><div>薄手ニット〜長袖に、軽めのコート。夜は冷えるので首元があると安心。</div></div></div>
+      <div class="card weather-box"><div class="card-body"><div class="key">ハーブ園の注意</div><div>山側は体感が下がりやすい。風が強い日はロープウェイ運休の可能性あり。</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="day1">
+  <div class="wrap">
+    <div class="eyebrow">Day 1</div>
+    <h2>1日目 | 18:30 味兵衛 到着まで</h2>
+    <div class="note">順番は指定どおりに固定。各スポットの間に「移動方法」と「ざっくり時間」を入れて、見た瞬間に追える形にしています。</div>
+
+    <div class="timeline" style="margin-top:18px">
+
+      <div class="stop">
+        <div class="timebox">
+          <div class="time">09:02</div>
+          <div class="stay">往路移動</div>
+        </div>
+        <div class="card spot">
+          <div class="photo"><img loading="lazy" referrerpolicy="no-referrer" src="https://image.thum.io/get/width/1600/crop/900/noanimate/https://railway.jr-central.co.jp/time-schedule/search/" alt="新幹線移動イメージ"></div>
+          <div class="content">
+            <h3>多治見 → 名古屋 → 新神戸</h3>
+            <div class="meta">
+              <span class="pill">09:02 多治見発</span>
+              <span class="pill">09:39 名古屋着</span>
+              <span class="pill">10:03 ひかり503</span>
+              <span class="pill">11:11 新神戸着</span>
+            </div>
+            <p>名古屋では新幹線乗換口へ。24分あるので、改札移動と飲み物確保まで含めても組みやすいです。</p>
+            <div class="btns">
+              <a class="btn" href="https://railway.jr-central.co.jp/time-schedule/search/" target="_blank" rel="noopener">JR東海</a>
+              <a class="btn secondary" href="https://www.google.com/maps/dir/%E5%A4%9A%E6%B2%BB%E8%A6%8B%E9%A7%85/%E5%90%8D%E5%8F%A4%E5%B1%8B%E9%A7%85/%E6%96%B0%E7%A5%9E%E6%88%B8%E9%A7%85/" target="_blank" rel="noopener">Googleマップで経路</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="route-bar">
+        <div class="route-flex">
+          <div>
+            <div class="route-main">新神戸 → 南京町</div>
+            <div class="route-sub">おすすめ：地下鉄で三宮へ → その後徒歩。目安 約20〜25分。</div>
+          </div>
+          <a class="btn secondary" href="https://www.google.com/maps/dir/?api=1&origin=%E6%96%B0%E7%A5%9E%E6%88%B8%E9%A7%85&destination=%E5%8D%97%E4%BA%AC%E7%94%BA+%E7%A5%9E%E6%88%B8&travelmode=transit" target="_blank" rel="noopener">経路</a>
+        </div>
+      </div>
+
+      <div class="stop">
+        <div class="timebox">
+          <div class="time">11:45</div>
+          <div class="stay">昼食 50分前後</div>
+        </div>
+        <div class="card spot">
+          <div class="photo"><img loading="lazy" referrerpolicy="no-referrer" src="https://image.thum.io/get/width/1600/crop/900/noanimate/https://www.nankinmachi.or.jp/" alt="南京町の写真"></div>
+          <div class="content">
+            <h3>南京町</h3>
+            <div class="meta">
+              <span class="tag walk">食べ歩き or 軽めランチ</span>
+              <span class="pill">目安 11:45–12:35</span>
+            </div>
+            <p>まずは昼。ここでしっかり食べ過ぎず、軽く回せる店をいくつかつまむと午後が楽です。</p>
+            <div class="btns">
+              <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=%E5%8D%97%E4%BA%AC%E7%94%BA+%E7%A5%9E%E6%88%B8" target="_blank" rel="noopener">Googleマップ</a>
+              <a class="btn" href="https://www.nankinmachi.or.jp/" target="_blank" rel="noopener">公式サイト</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="route-bar">
+        <div class="route-flex">
+          <div>
+            <div class="route-main">南京町 → アトア</div>
+            <div class="route-sub">おすすめ：徒歩。港側へそのまま抜けて約18〜20分。</div>
+          </div>
+          <a class="btn secondary" href="https://www.google.com/maps/dir/?api=1&origin=%E5%8D%97%E4%BA%AC%E7%94%BA+%E7%A5%9E%E6%88%B8&destination=%E3%82%A2%E3%83%88%E3%82%A2+%E7%A5%9E%E6%88%B8&travelmode=walking" target="_blank" rel="noopener">経路</a>
+        </div>
+      </div>
+
+      <div class="stop">
+        <div class="timebox">
+          <div class="time">13:00</div>
+          <div class="stay">約60〜70分</div>
+        </div>
+        <div class="card spot">
+          <div class="photo"><img loading="lazy" referrerpolicy="no-referrer" src="https://image.thum.io/get/width/1600/crop/900/noanimate/https://atoa-kobe.jp/" alt="アトアの写真"></div>
+          <div class="content">
+            <h3>アトア</h3>
+            <div class="meta">
+              <span class="tag">目安 13:00–14:05</span>
+              <span class="pill">港側の主役</span>
+            </div>
+            <p>劇場型アクアリウム。ここは詰め込みすぎず、見たい展示に絞ると後半がきれいです。</p>
+            <div class="btns">
+              <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=%E3%82%A2%E3%83%88%E3%82%A2+%E7%A5%9E%E6%88%B8" target="_blank" rel="noopener">Googleマップ</a>
+              <a class="btn" href="https://atoa-kobe.jp/" target="_blank" rel="noopener">公式サイト</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="route-bar">
+        <div class="route-flex">
+          <div>
+            <div class="route-main">アトア → フェリシモ チョコレート ミュージアム</div>
+            <div class="route-sub">おすすめ：徒歩。隣接感覚で約5分。</div>
+          </div>
+          <a class="btn secondary" href="https://www.google.com/maps/dir/?api=1&origin=%E3%82%A2%E3%83%88%E3%82%A2+%E7%A5%9E%E6%88%B8&destination=%E3%83%95%E3%82%A7%E3%83%AA%E3%82%B7%E3%83%A2+%E3%83%81%E3%83%A7%E3%82%B3%E3%83%AC%E3%83%BC%E3%83%88+%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0&travelmode=walking" target="_blank" rel="noopener">経路</a>
+        </div>
+      </div>
+
+      <div class="stop">
+        <div class="timebox">
+          <div class="time">14:10</div>
+          <div class="stay">35〜40分</div>
+        </div>
+        <div class="card spot">
+          <div class="photo"><img loading="lazy" referrerpolicy="no-referrer" src="https://image.thum.io/get/width/1600/crop/900/noanimate/https://www.felissimo.co.jp/chocolatemuseum/top_fcm.html" alt="フェリシモ チョコレート ミュージアムの写真"></div>
+          <div class="content">
+            <h3>フェリシモ チョコレート ミュージアム</h3>
+            <div class="meta">
+              <span class="tag">目安 14:10–14:50</span>
+              <span class="pill">短めでちょうどいい</span>
+            </div>
+            <p>アトアのあとに入れると無理がない組み方。チョコの世界観を軽快に拾って、次の山側へ戻ります。</p>
+            <div class="btns">
+              <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=%E3%83%95%E3%82%A7%E3%83%AA%E3%82%B7%E3%83%A2+%E3%83%81%E3%83%A7%E3%82%B3%E3%83%AC%E3%83%BC%E3%83%88+%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0" target="_blank" rel="noopener">Googleマップ</a>
+              <a class="btn" href="https://www.felissimo.co.jp/chocolatemuseum/top_fcm.html" target="_blank" rel="noopener">公式サイト</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="route-bar">
+        <div class="route-flex">
+          <div>
+            <div class="route-main">フェリシモ → ハーブ園</div>
+            <div class="route-sub">おすすめ：タクシーでロープウェイ山麓駅へ。約15〜20分 + 山麓駅まで徒歩少し。</div>
+          </div>
+          <a class="btn secondary" href="https://www.google.com/maps/dir/?api=1&origin=%E3%83%95%E3%82%A7%E3%83%AA%E3%82%B7%E3%83%A2+%E3%83%81%E3%83%A7%E3%82%B3%E3%83%AC%E3%83%BC%E3%83%88+%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0&destination=%E7%A5%9E%E6%88%B8%E5%B8%83%E5%BC%95%E3%83%8F%E3%83%BC%E3%83%96%E5%9C%92+%E3%83%AD%E3%83%BC%E3%83%97%E3%82%A6%E3%82%A7%E3%82%A4&travelmode=driving" target="_blank" rel="noopener">経路</a>
+        </div>
+      </div>
+
+      <div class="stop">
+        <div class="timebox">
+          <div class="time">15:20</div>
+          <div class="stay">約70分</div>
+        </div>
+        <div class="card spot">
+          <div class="photo"><img loading="lazy" referrerpolicy="no-referrer" src="https://image.thum.io/get/width/1600/crop/900/noanimate/https://www.kobeherb.com/" alt="神戸布引ハーブ園の写真"></div>
+          <div class="content">
+            <h3>神戸布引ハーブ園</h3>
+            <div class="meta">
+              <span class="tag walk">ロープウェイ 約10分</span>
+              <span class="pill">目安 15:20–16:30</span>
+            </div>
+            <p>この日は冬時間想定。遅い時間なので、欲張って全域ではなく、景色が抜けるところ中心に回すのがきれいです。</p>
+            <p class="mini">強風・雷発生時は運休・休園の場合あり。天気欄も合わせて確認。</p>
+            <div class="btns">
+              <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E6%88%B8%E5%B8%83%E5%BC%95%E3%83%8F%E3%83%BC%E3%83%96%E5%9C%92+%E3%83%AD%E3%83%BC%E3%83%97%E3%82%A6%E3%82%A7%E3%82%A4" target="_blank" rel="noopener">Googleマップ</a>
+              <a class="btn" href="https://www.kobeherb.com/" target="_blank" rel="noopener">公式サイト</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="route-bar">
+        <div class="route-flex">
+          <div>
+            <div class="route-main">ハーブ園 → ホテルピエナ神戸</div>
+            <div class="route-sub">おすすめ：ロープウェイ下り約10分 → タクシー約10分。合計 約20分前後。</div>
+          </div>
+          <a class="btn secondary" href="https://www.google.com/maps/dir/?api=1&origin=%E7%A5%9E%E6%88%B8%E5%B8%83%E5%BC%95%E3%83%8F%E3%83%BC%E3%83%96%E5%9C%92+%E3%83%AD%E3%83%BC%E3%83%97%E3%82%A6%E3%82%A7%E3%82%A4&destination=%E3%83%9B%E3%83%86%E3%83%AB%E3%83%94%E3%82%A8%E3%83%8A%E7%A5%9E%E6%88%B8&travelmode=driving" target="_blank" rel="noopener">経路</a>
+        </div>
+      </div>
+
+      <div class="stop">
+        <div class="timebox">
+          <div class="time">17:00</div>
+          <div class="stay">休憩 50分前後</div>
+        </div>
+        <div class="card spot">
+          <div class="photo"><img loading="lazy" referrerpolicy="no-referrer" src="https://image.thum.io/get/width/1600/crop/900/noanimate/https://www.piena.co.jp/" alt="ホテルピエナ神戸の写真"></div>
+          <div class="content">
+            <h3>ホテルピエナ神戸</h3>
+            <div class="meta">
+              <span class="tag hotel">目安 17:00–17:55</span>
+              <span class="pill">荷物を置いて整える時間</span>
+            </div>
+            <p>ここで一度リセット。初日は動いているので、夕食前に休めるのが効きます。</p>
+            <div class="btns">
+              <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=%E3%83%9B%E3%83%86%E3%83%AB%E3%83%94%E3%82%A8%E3%83%8A%E7%A5%9E%E6%88%B8" target="_blank" rel="noopener">Googleマップ</a>
+              <a class="btn" href="https://www.piena.co.jp/" target="_blank" rel="noopener">公式サイト</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="route-bar">
+        <div class="route-flex">
+          <div>
+            <div class="route-main">ホテル → 味兵衛</div>
+            <div class="route-sub">おすすめ：徒歩。約10〜12分。17:55ごろ出れば十分。</div>
+          </div>
+          <a class="btn secondary" href="https://www.google.com/maps/dir/?api=1&origin=%E3%83%9B%E3%83%86%E3%83%AB%E3%83%94%E3%82%A8%E3%83%8A%E7%A5%9E%E6%88%B8&destination=%E7%A5%9E%E6%88%B8+%E5%91%B3%E5%85%B5%E8%A1%9B&travelmode=walking" target="_blank" rel="noopener">経路</a>
+        </div>
+      </div>
+
+      <div class="stop">
+        <div class="timebox">
+          <div class="time">18:30</div>
+          <div class="stay">夕食</div>
+        </div>
+        <div class="card spot">
+          <div class="photo"><img loading="lazy" referrerpolicy="no-referrer" src="https://image.thum.io/get/width/1600/crop/900/noanimate/https://tabelog.com/hyogo/A2801/A280101/28005163/" alt="神戸 味兵衛の写真"></div>
+          <div class="content">
+            <h3>神戸 味兵衛</h3>
+            <div class="meta">
+              <span class="tag food">18:30 到着基準</span>
+              <span class="pill">三宮駅近く</span>
+            </div>
+            <p>ホテルで整えてから向かうので、移動は軽め。1日目はこの着地で完成です。</p>
+            <div class="btns">
+              <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E6%88%B8+%E5%91%B3%E5%85%B5%E8%A1%9B" target="_blank" rel="noopener">Googleマップ</a>
+              <a class="btn" href="https://tabelog.com/hyogo/A2801/A280101/28005163/" target="_blank" rel="noopener">食べログ</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="maps">
+  <div class="wrap">
+    <div class="eyebrow">Google Maps</div>
+    <h2>Googleマップで確認</h2>
+    <div class="card">
+      <div class="card-body">
+        <p>下は初日の主要スポットの位置関係を見るためのGoogleマップです。各「経路」ボタンは、スポット間の移動に直接使えます。</p>
+        <iframe class="map-frame" loading="lazy" src="https://www.google.com/maps?q=%E6%96%B0%E7%A5%9E%E6%88%B8%E9%A7%85,%E5%8D%97%E4%BA%AC%E7%94%BA,%E3%82%A2%E3%83%88%E3%82%A2,%E3%83%95%E3%82%A7%E3%83%AA%E3%82%B7%E3%83%A2%20%E3%83%81%E3%83%A7%E3%82%B3%E3%83%AC%E3%83%BC%E3%83%88%20%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0,%E7%A5%9E%E6%88%B8%E5%B8%83%E5%BC%95%E3%83%8F%E3%83%BC%E3%83%96%E5%9C%92,%E3%83%9B%E3%83%86%E3%83%AB%E3%83%94%E3%82%A8%E3%83%8A%E7%A5%9E%E6%88%B8,%E7%A5%9E%E6%88%B8%20%E5%91%B3%E5%85%B5%E8%A1%9B&output=embed"></iframe>
+        <div class="links-grid">
+          <div class="link-row"><div><strong>1日目の全体を見る</strong><div class="mini">新神戸 → 南京町 → アトア → フェリシモ → ハーブ園 → ホテル → 味兵衛</div></div><a class="btn secondary" href="https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E7%A5%9E%E6%88%B8%E9%A7%85,%E5%8D%97%E4%BA%AC%E7%94%BA,%E3%82%A2%E3%83%88%E3%82%A2,%E3%83%95%E3%82%A7%E3%83%AA%E3%82%B7%E3%83%A2%20%E3%83%81%E3%83%A7%E3%82%B3%E3%83%AC%E3%83%BC%E3%83%88%20%E3%83%9F%E3%83%A5%E3%83%BC%E3%82%B8%E3%82%A2%E3%83%A0,%E7%A5%9E%E6%88%B8%E5%B8%83%E5%BC%95%E3%83%8F%E3%83%BC%E3%83%96%E5%9C%92,%E3%83%9B%E3%83%86%E3%83%AB%E3%83%94%E3%82%A8%E3%83%8A%E7%A5%9E%E6%88%B8,%E7%A5%9E%E6%88%B8%20%E5%91%B3%E5%85%B5%E8%A1%9B" target="_blank" rel="noopener">Googleマップを開く</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="day2">
+  <div class="wrap">
+    <div class="eyebrow">Day 2</div>
+    <h2>2日目 | 気分で選べる4プラン</h2>
+    <div class="grid option-grid">
+
+      <article class="card option-card">
+        <div class="photos one">
+          <img loading="lazy" referrerpolicy="no-referrer" src="https://image.thum.io/get/width/1200/crop/760/noanimate/https://www.dougukan.jp/" alt="竹中大工道具館の写真">
+        </div>
+        <div class="body">
+          <h3>A. 建築と静けさ</h3>
+          <p>竹中大工道具館を主役にする案。騒がしさが少なく、朝の頭で回りやすいです。</p>
+          <div class="option-list">
+            <div class="option-item">ホテル → 竹中大工道具館：タクシー約10分</div>
+            <div class="option-item">滞在目安：70〜90分</div>
+            <div class="option-item">その後：新神戸 or 三宮のカフェで余白をつくる</div>
+            <div class="option-item">三宮へ戻しやすく、お返し探しにつなぎやすい</div>
+          </div>
+          <div class="btns">
+            <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=%E7%AB%B9%E4%B8%AD%E5%A4%A7%E5%B7%A5%E9%81%93%E5%85%B7%E9%A4%A8" target="_blank" rel="noopener">Googleマップ</a>
+            <a class="btn" href="https://www.dougukan.jp/" target="_blank" rel="noopener">公式サイト</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card option-card">
+        <div class="photos">
+          <img loading="lazy" referrerpolicy="no-referrer" src="https://image.thum.io/get/width/1200/crop/760/noanimate/https://www.kobesuma-seaworld.jp/" alt="須磨シーワールドの写真">
+          <img loading="lazy" referrerpolicy="no-referrer" src="https://image.thum.io/get/width/1200/crop/760/noanimate/https://www.feel-kobe.jp/event/19474/" alt="須磨海岸の写真">
+        </div>
+        <div class="body">
+          <h3>B. 海で抜く</h3>
+          <p>須磨海岸と須磨シーワールド。視界を広く使う日。</p>
+          <div class="option-list">
+            <div class="option-item">三宮 → 須磨海浜公園：JRで約15分</div>
+            <div class="option-item">駅 → 須磨シーワールド：徒歩約5分</div>
+            <div class="option-item">海岸散歩を足しても、半日でまとまる</div>
+            <div class="option-item">午後は三宮へ戻してお返し探しへ</div>
+          </div>
+          <div class="btns">
+            <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=%E9%A0%88%E7%A3%A8%E3%82%B7%E3%83%BC%E3%83%AF%E3%83%BC%E3%83%AB%E3%83%89" target="_blank" rel="noopener">Googleマップ</a>
+            <a class="btn" href="https://www.kobesuma-seaworld.jp/" target="_blank" rel="noopener">公式サイト</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card option-card">
+        <div class="photos">
+          <img loading="lazy" referrerpolicy="no-referrer" src="https://image.thum.io/get/width/1200/crop/760/noanimate/https://www.hakutsuru.co.jp/community/shiryo/" alt="白鶴酒造資料館の写真">
+          <img loading="lazy" referrerpolicy="no-referrer" src="https://image.thum.io/get/width/1200/crop/760/noanimate/https://www.kikumasamune.co.jp/kinenkan/" alt="菊正宗酒造記念館の写真">
+        </div>
+        <div class="body">
+          <h3>C. 灘の酒蔵を歩く</h3>
+          <p>白鶴酒造資料館と菊正宗酒造記念館を回す、大人寄りの案。</p>
+          <div class="option-list">
+            <div class="option-item">三宮 → 阪神住吉方面：電車 約10〜15分</div>
+            <div class="option-item">白鶴：駅から徒歩約5分</div>
+            <div class="option-item">菊正宗へは徒歩移動か短距離タクシーが楽</div>
+            <div class="option-item">帰りは三宮へ戻してお返し探しへ</div>
+          </div>
+          <div class="btns">
+            <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=%E7%99%BD%E9%B6%B4%E9%85%92%E9%80%A0%E8%B3%87%E6%96%99%E9%A4%A8" target="_blank" rel="noopener">Googleマップ</a>
+            <a class="btn" href="https://www.hakutsuru.co.jp/community/shiryo/" target="_blank" rel="noopener">白鶴</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card option-card">
+        <div class="photos one">
+          <img loading="lazy" referrerpolicy="no-referrer" src="https://image.thum.io/get/width/1200/crop/760/noanimate/https://www.kobe-oukoku.com/" alt="神戸どうぶつ王国の写真">
+        </div>
+        <div class="body">
+          <h3>D. 雨でも強い</h3>
+          <p>神戸どうぶつ王国。天気に左右されにくく、撮る楽しさもあります。</p>
+          <div class="option-list">
+            <div class="option-item">三宮 → ポートライナーで約15〜20分</div>
+            <div class="option-item">滞在目安：2時間前後</div>
+            <div class="option-item">雨の日でも組みやすい鉄板案</div>
+            <div class="option-item">午後に三宮へ戻してお返し探しへ</div>
+          </div>
+          <div class="btns">
+            <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E6%88%B8%E3%81%A9%E3%81%86%E3%81%B6%E3%81%A4%E7%8E%8B%E5%9B%BD" target="_blank" rel="noopener">Googleマップ</a>
+            <a class="btn" href="https://www.kobe-oukoku.com/" target="_blank" rel="noopener">公式サイト</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="gift">
+  <div class="wrap">
+    <div class="eyebrow">Gift Mission</div>
+    <h2>職場のバレンタインお返しはここで探す</h2>
+    <div class="card spot">
+      <div class="photo"><img loading="lazy" referrerpolicy="no-referrer" src="https://image.thum.io/get/width/1600/crop/900/noanimate/https://www.hankyu-dept.co.jp/kobe/index.html" alt="神戸阪急の写真"></div>
+      <div class="content">
+        <h3>神戸阪急 B1 フードフロア</h3>
+        <div class="meta">
+          <span class="tag">2日目の共通ミッション</span>
+          <span class="pill">三宮駅まわりで完結</span>
+        </div>
+        <p>1日目は18:30夕食合わせでタイトなので、お返し探しは2日目に固定。各プランの最後を三宮へ戻し、そのまま神戸阪急の地下で探す形が最もきれいです。</p>
+        <div class="highlight">
+          <strong>入れ方の目安</strong><br>
+          15:30〜16:10 を確保して、個包装の焼き菓子・クッキー缶・神戸っぽい洋菓子をまとめて見る。
+        </div>
+        <div class="btns">
+          <a class="btn primary" href="https://www.google.com/maps/search/?api=1&query=%E7%A5%9E%E6%88%B8%E9%98%AA%E6%80%A5" target="_blank" rel="noopener">Googleマップ</a>
+          <a class="btn" href="https://www.hankyu-dept.co.jp/kobe/map/index.html" target="_blank" rel="noopener">営業時間・アクセス</a>
+          <a class="btn" href="https://www.hankyu-dept.co.jp/kobe/floor/floorb1.html" target="_blank" rel="noopener">B1 フロア</a>
+        </div>
+        <p class="mini">三宮駅圏で完結するので、その後の新神戸戻りも組みやすいです。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    このHTMLはネット接続時に写真とGoogleマップを読み込みます。<br>
+    主な参照先：JR東海 / 神戸布引ハーブ園 / アトア / フェリシモ チョコレート ミュージアム / ホテルピエナ神戸 / 神戸阪急 ほか。
+  </div>
+</footer>
+</body>
+</html>
